@@ -1,4 +1,4 @@
-import{ IsString, IsNotEmpty, IsEmail, IsOptional  } from 'class-validator';
+import { IsString, IsNotEmpty, IsEmail, IsOptional } from 'class-validator';
 
 export class CreateAlunoDto{
     @IsString()
@@ -15,4 +15,8 @@ export class CreateAlunoDto{
     @IsString()
     @IsOptional()
     dataNascimento?:string;
+
+    @IsString()
+    @IsNotEmpty({message:"Senha é obrigatoria"})
+    senha:string;
 }
